@@ -6,10 +6,12 @@ public class Curso extends Conteudo {
 
     @Override
     public double calcularXp() {
-        return XP_PADRAO * cargaHoraria;
+        double XP_BASE = (XP_PADRAO * cargaHoraria);
+        return aplicarBonus(XP_BASE);
     }
 
-    public Curso() {
+    public Curso(Modalidade modalidade) {
+        super(modalidade);
     }
 
     public int getCargaHoraria() {

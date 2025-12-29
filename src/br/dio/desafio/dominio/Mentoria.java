@@ -8,10 +8,12 @@ public class Mentoria extends Conteudo {
 
     @Override
     public double calcularXp() {
-        return XP_PADRAO + 20d;
+        double xpBase = XP_PADRAO + 20d;
+        return aplicarBonus(xpBase);
     }
 
-    public Mentoria() {
+    public Mentoria(Modalidade modalidade) {
+        super(modalidade);
     }
 
     public LocalDate getData() {
